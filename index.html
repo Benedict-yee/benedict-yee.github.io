@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheolheon Yee, LLM applications engineer</title>
+<meta name="description" content="I build language-model tools for pharmaceutical research. Ph.D. in biomolecular engineering, M.S. in computer science.">
+<link rel="canonical" href="https://benedict-yee.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://benedict-yee.github.io/">
+<meta property="og:title" content="Cheolheon Yee">
+<meta property="og:description" content="I build language-model tools for pharmaceutical research.">
+<meta property="og:image" content="https://benedict-yee.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="notes.js" defer></script>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="name" href="#top">Cheolheon Yee</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#papers">Papers</a>
+    <a href="#contact">Contact</a>
+    <a href="cheolheon-yee-resume.pdf">Résumé<span> (PDF)</span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap open">
+    <h1>I build <span>language-model</span> tools for pharmaceutical research.</h1>
+    <p>Since 2022 I have been a data science engineer, on contract, at Johnson &amp; Johnson’s pharmaceutical group. The people who use what I build are epidemiologists and analysts. They have to show where every number came from, so that is what most of my work is about: getting a model to quote its source, and to leave a blank when there isn’t one.</p>
+    <div>
+      <p>Before software I was a lab scientist. I made electrodes that can tell, from the current alone, whether a stem cell has started to differentiate.</p>
+      <p class="side">See the <a href="https://doi.org/10.1016/j.jbiotec.2013.04.007">Journal of Biotechnology, 2013</a>, and <a href="https://doi.org/10.1016/j.biomaterials.2015.10.038">Biomaterials, 2016</a>.</p>
+    </div>
+  </div>
+
+  <div class="desk">
+    <figure class="wrap">
+      <svg aria-hidden="true"></svg>
+      <div class="page">
+        <h2>4.1 Study population</h2>
+        <p>The study will include adults with a <span class="source" data-n="a">first recorded diagnosis of gout between 1 January 2019 and 31 December 2023</span>. Each patient must have <span class="source" data-n="b">at least 12 months of continuous enrollment</span> before that date, so that earlier treatment can be seen. Patients with <span class="source" data-n="c">chronic kidney disease, stage 4 or 5</span>, are excluded.</p>
+        <h2>4.2 Study size</h2>
+        <p>The database is expected to hold <mark class="gap" data-n="d">[TBD: number of eligible patients]</mark> who meet these criteria.</p>
+      </div>
+      <ul class="notes">
+        <li data-n="a"><b>Gout, 2019 to 2023</b> From the request: “new gout patients, 2019 through 2023.”</li>
+        <li data-n="b"><b>12 months</b> The researcher’s answer to question 3.</li>
+        <li data-n="c"><b>Kidney disease</b> From the attached outline, page 2.</li>
+        <li data-n="d"><b>No source</b> Nobody has given a patient count, so this stays open.</li>
+      </ul>
+      <figcaption>A made-up example of what the protocol assistant writes. Underlined text has a source. Highlighted text doesn’t have one yet.</figcaption>
+    </figure>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Work</h2>
+
+      <article>
+        <div>
+          <h3>A drafting assistant for study protocols</h3>
+          <p>The protocol for an observational study can run to a hundred pages. People rarely start one from an empty file. They open the closest old protocol and edit it, and some of the old study usually stays in.</p>
+          <p>My first version did the same thing with a model and had the same problem: pieces of the old study, and its logic, stayed in the draft. So I split the job. An existing protocol supplies the form: styles, numbering, the order of sections. A short brief, which the researcher checks and confirms once, supplies the facts. The model writes from the brief, and ordinary code compares every number in the draft with it. A number that isn’t in the brief comes out, and a marked gap goes in.</p>
+        </div>
+        <div class="side">
+          <p>2026, in testing</p>
+          <p>Python, FastAPI, Pydantic AI, Next.js, Claude and GPT models</p>
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3>Checking a protocol against a review checklist</h3>
+          <p>Reviewers hold a protocol up against a list of a hundred or more requirements. This tool reads the document and answers each one with a quotation and the place it was found. When it can’t tell, it says so and leaves the item to a person, because a confident wrong answer costs a reviewer more than an honest “undetermined.”</p>
+        </div>
+        <div class="side">
+          <p>2026</p>
+          <p>Python, FastAPI, Next.js, GPT models</p>
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3>Data questions, answered in a notebook</h3>
+          <p>An analyst asks a question in plain English. An agent plans the analysis, queries the warehouse, runs the Python and writes up the answer. Everything it does is kept as an ordinary Jupyter notebook, so a colleague can open it, read each step and run it again. When an answer would change the result, the agent stops and asks.</p>
+        </div>
+        <div class="side">
+          <p>2026</p>
+          <p>Python, Jupyter, SQL warehouses, Next.js</p>
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3>Finding a journal for a paper</h3>
+          <p>It ranks 32 journals by how close a paper’s text is to articles they have published, about 26,600 of them, taken from PubMed. I tested it on papers it had not seen: the journal that really published the paper was in the first three 82% of the time, where guessing would give 9%. A language model explains the ranking and has no say in the order.</p>
+        </div>
+        <div class="side">
+          <p>2026</p>
+          <p>Python, TF-IDF, PubMed and Crossref data</p>
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3>Research engine</h3>
+          <p>Give it a topic and it searches the web, drafts an abstract and waits. Once you have approved or edited the abstract, it searches again and writes the full report.</p>
+        </div>
+        <div class="side">
+          <p>2026</p>
+          <p><a href="https://github.com/Benedict-yee/research_engine">Code on GitHub</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <dl class="years">
+        <dt>2022 to now</dt>
+        <dd><b>Data science engineer (contract), Johnson &amp; Johnson (Janssen)</b><br>Titusville, New Jersey. Language-model applications, knowledge graphs and data pipelines for epidemiology and market-access teams.</dd>
+        <dt>2015 to 2018</dt>
+        <dd><b>Researcher, Korea Health Industry Development Institute</b><br>Osong, South Korea. Reviewed national R&amp;D programs in translational research and precision medicine.</dd>
+        <dt>2014 to 2015</dt>
+        <dd><b>Visiting researcher, Rutgers University</b><br>New Jersey. Postdoctoral work on nanoelectrode sensors for neural stem cells.</dd>
+      </dl>
+      <h3>Education</h3>
+      <dl class="years">
+        <dt>2022</dt>
+        <dd>M.S. in computer science, Wayne State University</dd>
+        <dt>2021</dt>
+        <dd>Data science fellowship, The Data Incubator</dd>
+        <dt>2012</dt>
+        <dd>Ph.D. in chemical and biomolecular engineering, Sogang University</dd>
+        <dt>2006</dt>
+        <dd>B.S. in chemical engineering, Sogang University</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="papers">
+    <div class="wrap">
+      <h2>Papers and patents</h2>
+      <p>23 journal papers and nine patents and applications, under the name Cheol-Heon Yea. A few of them:</p>
+      <ul class="papers">
+        <li><a href="https://doi.org/10.1016/j.biomaterials.2015.10.038">In situ label-free quantification of human pluripotent stem cells with electrochemical potential</a><br>Yea C-H, Jeong H-C, Moon S-H, et al. <i>Biomaterials</i> 75, 2016.</li>
+        <li><a href="https://doi.org/10.1002/adma.201502489">Large-scale nanoelectrode arrays to monitor the dopaminergic differentiation of human neural stem cells</a><br>Kim T-H*, Yea C-H*, Chueng S-T D, et al. <i>Advanced Materials</i> 27, 2015. *Equal contribution. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4767621/">Free full text</a></li>
+        <li><a href="https://doi.org/10.1002/adma.201303699">Synthesis of metal nanoparticles inside living human cells based on the intracellular formation process</a><br>El-Said WA, Cho H-Y, Yea C-H, Choi J-W. <i>Advanced Materials</i> 26, 2014.</li>
+        <li><a href="https://doi.org/10.1016/j.jbiotec.2013.04.007">In situ electrochemical detection of embryonic stem cell differentiation</a><br>Yea C-H, An JH, Kim J, Choi J-W. <i>Journal of Biotechnology</i> 166, 2013.</li>
+        <li><a href="https://patents.google.com/patent/US9650663B2/en">Sensor for detecting stem cell differentiation based on electrochemical methods</a><br>Choi J-W, Yea C-H. US patent 9,650,663, 2017.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Email is the quickest way to reach me: <a href="mailto:cheolheon.yee@gmail.com">cheolheon.yee@gmail.com</a></p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/cheolheon-yee/">LinkedIn</a></li>
+      <li><a href="https://github.com/Benedict-yee">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
