@@ -15,7 +15,6 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script src="notes.js" defer></script>
 </head>
 <body>
 
@@ -40,37 +39,23 @@
     </div>
   </div>
 
-  <div class="desk">
-    <figure class="wrap">
-      <svg aria-hidden="true"></svg>
-      <div class="page">
-        <h2>4.1 Study population</h2>
-        <p>The study will include adults with a <span class="source" data-n="a">first recorded diagnosis of gout between 1 January 2019 and 31 December 2023</span>. Each patient must have <span class="source" data-n="b">at least 12 months of continuous enrollment</span> before that date, so that earlier treatment can be seen. Patients with <span class="source" data-n="c">chronic kidney disease, stage 4 or 5</span>, are excluded.</p>
-        <h2>4.2 Study size</h2>
-        <p>The database is expected to hold <mark class="gap" data-n="d">[TBD: number of eligible patients]</mark> who meet these criteria.</p>
-      </div>
-      <ul class="notes">
-        <li data-n="a"><b>Gout, 2019 to 2023</b> From the request: “new gout patients, 2019 through 2023.”</li>
-        <li data-n="b"><b>12 months</b> The researcher’s answer to question 3.</li>
-        <li data-n="c"><b>Kidney disease</b> From the attached outline, page 2.</li>
-        <li data-n="d"><b>No source</b> Nobody has given a patient count, so this stays open.</li>
-      </ul>
-      <figcaption>A made-up example of what the protocol assistant writes. Underlined text has a source. Highlighted text doesn’t have one yet.</figcaption>
-    </figure>
-  </div>
-
   <section id="work">
     <div class="wrap">
       <h2>Work</h2>
 
       <article>
         <div>
-          <h3>A drafting assistant for study protocols</h3>
+          <h3>Clinical Protocol Writer</h3>
           <p>The protocol for an observational study can run to a hundred pages. People rarely start one from an empty file. They open the closest old protocol and edit it, and some of the old study usually stays in.</p>
-          <p>My first version did the same thing with a model and had the same problem: pieces of the old study, and its logic, stayed in the draft. So I split the job. An existing protocol supplies the form: styles, numbering, the order of sections. A short brief, which the researcher checks and confirms once, supplies the facts. The model writes from the brief, and ordinary code compares every number in the draft with it. A number that isn’t in the brief comes out, and a marked gap goes in.</p>
+          <p>My first version did the same thing with a model and had the same problem: pieces of the old study, and its logic, stayed in the draft. So I split the job. An existing protocol supplies the form: styles, numbering, the order of sections. A short brief, which the researcher checks and confirms once, supplies the facts. The model writes from the brief, and ordinary code checks every number in the draft. One that the researcher neither gave nor approved comes out, and a marked gap goes in.</p>
+          <p>What comes back is a Word file, reviewed against a checklist for its kind of study.</p>
+          <figure>
+            <a href="protocol-writer.webp"><img src="protocol-writer.webp" width="1426" height="772" loading="lazy" alt="The protocol writer’s plan page. On the left, the plan section by section with suggested answers in yellow. On the right, one open question: where will the data come from?"></a>
+            <figcaption>The brief, before anything is written. Yellow marks what the app suggests, red what only the researcher can answer. The drug is made up.</figcaption>
+          </figure>
         </div>
         <div class="side">
-          <p>2026, in testing</p>
+          <p>2026</p>
           <p>Python, FastAPI, Pydantic AI, Next.js, Claude and GPT models</p>
         </div>
       </article>
@@ -78,7 +63,7 @@
       <article>
         <div>
           <h3>Checking a protocol against a review checklist</h3>
-          <p>Reviewers hold a protocol up against a list of a hundred or more requirements. This tool reads the document and answers each one with a quotation and the place it was found. When it can’t tell, it says so and leaves the item to a person, because a confident wrong answer costs a reviewer more than an honest “undetermined.”</p>
+          <p>Reviewers hold a protocol up against a list of a hundred or more requirements. This tool reads the document and answers each one with a quotation and the place it was found. When it can’t tell, it says so and leaves the item to a person, because a confident wrong answer costs a reviewer more than an honest “undetermined.” The protocol writer reviews its own drafts the same way.</p>
         </div>
         <div class="side">
           <p>2026</p>
